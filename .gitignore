@@ -14,6 +14,10 @@ Guia_Oficial_Proyecto_Final_Machine_Learning.pdf
 # El diccionario de atributos del proyecto se escribe en el notebook.
 docs/diccionario_uci.txt
 
+# Capturas de fuentes de terceros, para consulta local.
+# Las referencias en si van en docs/bibliografia.md, que si se versiona.
+docs/fuentes/
+
 # ---------- Python ----------
 __pycache__/
 *.py[cod]
