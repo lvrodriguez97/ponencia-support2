@@ -1,0 +1,31 @@
+# ---------- Datos ----------
+# Los datos no se versionan. Ver README.md para descargarlos.
+datos/crudo/*
+datos/procesado/*
+!datos/crudo/.gitkeep
+!datos/procesado/.gitkeep
+
+# ---------- Material del curso ----------
+# Documento del profesor: no es redistribuible.
+Guia_Oficial_Proyecto_Final_Machine_Learning.pdf
+
+# ---------- Referencias de trabajo ----------
+# Volcado literal del diccionario de UCI, para consulta local.
+# El diccionario de atributos del proyecto se escribe en el notebook.
+docs/diccionario_uci.txt
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# ---------- Editor y sistema ----------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
