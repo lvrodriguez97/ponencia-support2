@@ -2,7 +2,7 @@
 
 Fuentes consultadas para la Fase 1 del proyecto: definición del problema y caracterización del dataset.
 
-**Última actualización:** 18 de diciembre de 2026
+**Última actualización:** 21 de diciembre de 2026
 
 ---
 
@@ -44,20 +44,31 @@ https://hbiostat.org/data/repo/supportdesc
 
 ## Archivo del estudio
 
-**[5]** Inter-university Consortium for Political and Social Research (ICPSR). *Study to Understand Prognoses and Preferences for Outcomes and Risks of Treatment (SUPPORT) and Hospitalized Elderly Longitudinal Project (HELP), 1989–1997* (Estudio 2957).
-https://www.icpsr.umich.edu/web/HMCA/studies/2957
+**[5]** Knaus, W., & Lynn, J. (2020). *Study to Understand Prognoses and Preferences for Outcomes and Risks of Treatment (SUPPORT) and Hospitalized Elderly Longitudinal Project (HELP), 1989–1997* (ICPSR 2957) [Conjunto de datos y documentación]. Inter-university Consortium for Political and Social Research.
+DOI: [10.3886/ICPSR02957.v2](https://doi.org/10.3886/ICPSR02957.v2)
+*Consultado: 21 de diciembre de 2026.*
 
-> Archivo oficial con la documentación completa del estudio, incluido el protocolo.
+> **Fuente primaria de la documentación del estudio.** El archivo DS0 (*Study-Level Files*) contiene el codebook completo: 547 páginas con el resumen del proyecto, los criterios de inclusión y exclusión de las nueve categorías diagnósticas, las convenciones de nombres de variables, las estrategias de imputación y el informe final.
 >
-> *No consultado: el sitio restringe el acceso automatizado. Requiere acceso manual o institucional.*
+> Resuelve el vacío que dejaban los resúmenes de [2] y [3]. Secciones usadas en la Fase 1:
+>
+> | Sección | Páginas | Contenido |
+> |---|---|---|
+> | 1. Summary of SUPPORT Project | 15–28 | Diseño, centros, criterios generales de exclusión, instrumentos |
+> | 3. Inclusion and Exclusion Criteria for SUPPORT | 41–52 | Formularios de categoría, una página por enfermedad |
+> | 5. Naming Conventions & Calculated Variables | 369–392 | Sufijos de día, variables derivadas, imputación |
+> | Apéndice B | 539 | Valores normales usados para fisiología faltante |
+> | Apéndice C | 543 | Asignación de intervención por servicio y sede |
 
 ---
 
-## Pendiente de consultar
+## Nota de atribución exigida por el archivo
 
-Los **criterios de inclusión y exclusión específicos de cada una de las nueve categorías diagnósticas** no aparecen en la documentación pública del dataset ni en los resúmenes de los artículos. Están en el texto completo de [2] y [3], o en el protocolo archivado en [5].
+El codebook (sección B, p. 18) pide que los trabajos basados en estos datos incluyan una adaptación del siguiente descargo:
 
-Vía de acceso: suscripción institucional de la universidad a *JAMA* y *Annals of Internal Medicine*.
+> *"Los datos de SUPPORT fueron recolectados originalmente por el Dr. William Knaus, la Dra. Joanne Lynn y otros coinvestigadores. Ni la fuente original ni quienes recolectaron los datos, ni el distribuidor de los mismos, se hacen responsables de los análisis o interpretaciones presentados aquí."*
+
+Debe incluirse en el informe técnico.
 
 ---
 

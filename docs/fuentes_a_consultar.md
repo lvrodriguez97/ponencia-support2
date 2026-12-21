@@ -4,6 +4,8 @@ Todo lo que existe para entender este dataset, en orden de prioridad.
 
 **Última actualización:** 21 de diciembre de 2026
 
+> **Estado:** el vacío principal de la Fase 1 — los criterios de inclusión y exclusión — quedó **resuelto** con el codebook del ICPSR (Nivel 3). Lo del Nivel 2 pasa a ser deseable, no bloqueante.
+
 ---
 
 ## Nivel 1 — Libre y ya descargado
@@ -27,9 +29,9 @@ Los tres son de suscripción. Ninguno tiene acceso abierto.
 **JAMA** 1995; 274(20): 1591–1598
 PMID `7474243` · DOI `10.1001/jama.274.20.1591`
 
-Contiene los **criterios de inclusión y exclusión**, el diseño completo y la descripción de la cohorte.
+Diseño completo del ensayo, descripción de la cohorte y discusión de los resultados.
 
-> ⬜ Pendiente
+> ⬜ Pendiente — ya no bloqueante. Los criterios se obtuvieron del codebook (Nivel 3); este artículo sirve para citar el ensayo y su interpretación.
 
 ### El artículo del modelo pronóstico de supervivencia
 **Annals of Internal Medicine** 1995; 122(3): 191–203
@@ -59,13 +61,30 @@ El segundo modelo de SUPPORT. Explica la columna `sfdm2` y la escala SIP (Sickne
 **ICPSR, estudio 2957**
 *Study to Understand Prognoses and Preferences for Outcomes and Risks of Treatment (SUPPORT) and Hospitalized Elderly Longitudinal Project (HELP), 1989–1997*
 
-https://www.icpsr.umich.edu/web/HMCA/studies/2957
+https://www.icpsr.umich.edu/web/ICPSR/studies/2957 · DOI `10.3886/ICPSR02957.v2`
 
-Contiene el **protocolo completo y el codebook**: documentación exhaustiva de cada variable y de los procedimientos del estudio. Es la fuente más completa que existe.
+> ✅ **Obtenido — 21 de diciembre de 2026.** Archivo **DS0 (Study-Level Files)**, descarga gratuita sin suscripción.
+>
+> Guardado en `docs/fuentes/icpsr-2957/`. Son 547 páginas.
 
-Está alojado en el **HMCA** (*Health and Medical Care Archive*), el archivo de datos de la Robert Wood Johnson Foundation — la misma fundación que financió SUPPORT.
+**Resolvió lo que faltaba:** los criterios de inclusión y exclusión de las nueve categorías, la lista general de exclusiones y la edad mínima.
 
-> ⬜ Pendiente — **es la prioridad**
+Mapa del documento:
+
+| Sección | Páginas | Para qué sirve |
+|---|---|---|
+| 1. Summary of SUPPORT Project | 15–28 | Diseño, las cinco sedes, exclusiones generales, instrumentos, datos faltantes |
+| 2. Summary of HELP Project | 29–40 | **El otro estudio. No es nuestro dataset** |
+| 3. Inclusion and Exclusion Criteria | 41–52 | ⭐ Una página por categoría diagnóstica |
+| 4. File Summaries and Frequencies | 53–368 | Frecuencias por archivo. Consulta puntual |
+| 5. Naming Conventions & Calculated Variables | 369–392 | ⭐ Sufijos de día, fórmulas de variables derivadas |
+| 6. SUPPORT Model Development | 393–396 | Cómo se construyó el modelo pronóstico |
+| 7. Data Formats | 397–432 | Formatos técnicos |
+| 8. Final Report | 433–478 | Informe final del proyecto |
+| 9. Bibliography | 479–522 | Publicaciones del estudio |
+| Apéndices A–D | 523–547 | A: imputación · B: valores normales · C: asignación de intervención · D: scores de riesgo |
+
+**Nota:** la ruta `/web/HMCA/studies/2957` da error 408. Usar `/web/ICPSR/studies/2957`.
 
 ---
 
@@ -96,5 +115,15 @@ En orden de facilidad:
 ## Lo que no se pudo obtener automáticamente
 
 - **JAMA y Annals**: texto completo bajo suscripción.
-- **ICPSR**: bloquea herramientas automatizadas con verificación anti-bot. Requiere acceso manual desde un navegador.
+- **ICPSR**: bloquea herramientas automatizadas con verificación anti-bot. **Resuelto manualmente el 21 de diciembre de 2026.**
 - **PubMed**: exige verificación anti-bot. Los resúmenes se obtuvieron por Europe PMC.
+
+---
+
+## Preguntas que siguen abiertas
+
+1. **De qué día viene cada medición fisiológica.** El codebook (p. 371) explica que las variables originales llevan sufijo de día (`alb1`, `alb3`, `alb7`, `alb14`, `alb25`). En `support2.csv` el sufijo no está. Hay que determinar cuál se conservó — la evidencia apunta al día 3, pero conviene confirmarlo.
+
+2. **Valores normales de `bun` y `urine`.** El Apéndice B del codebook (p. 539) lista valores normales para temperatura, frecuencia cardíaca, bilirrubina, creatinina, sodio, leucocitos, albúmina, PaO₂ y FiO₂. No incluye `bun` ni `urine`, pese a que la documentación de Harrell sí les asigna valor de relleno. Falta ubicar esa fuente.
+
+3. **Cuánta imputación ya venía hecha.** El codebook (p. 373) dice que en los archivos de fisiología se sustituían mediciones faltantes por las del día anterior, y si no había, por el valor normal. Queda por establecer si `support2.csv` conserva esa sustitución o si sus faltantes son previos a ella.
